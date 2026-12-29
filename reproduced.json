@@ -1,0 +1,12 @@
+{
+ "python": "3.13.16",
+ "relation_backend": "spacy",
+ "similarity_backend": "tfidf-fallback",
+ "benchmark_200": {
+  "correct": 182,
+  "total": 191,
+  "pct": 95.29
+ },
+ "benchmark_200_false_agree": 1,
+ "adversarial_v2_pairwise_pct": 91.18
+}

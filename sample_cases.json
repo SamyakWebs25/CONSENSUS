@@ -1,0 +1,25 @@
+[
+  {
+    "question": "What happens to water at 100 degrees Celsius at sea level?",
+    "responses": [
+      { "model": "Model A", "answer": "Water boils at 100 degrees Celsius." },
+      { "model": "Model B", "answer": "Water reaches its boiling point at 100 degrees Celsius." },
+      { "model": "Model C", "answer": "Water boils at 90 degrees Celsius." }
+    ]
+  },
+  {
+    "question": "Who manages whom?",
+    "responses": [
+      { "model": "Model A", "answer": "Alice manages Bob." },
+      { "model": "Model B", "answer": "Bob manages Alice." }
+    ]
+  },
+  {
+    "question": "What did the company do with the startup?",
+    "responses": [
+      { "model": "Model A", "answer": "The company acquired the startup." },
+      { "model": "Model B", "answer": "The company invested in the startup." },
+      { "model": "Model C", "answer": "The company acquired the startup." }
+    ]
+  }
+]

@@ -1,0 +1,25 @@
+# Core reasoning engine has zero required dependencies — it runs on the
+# standard library alone via the TF-IDF fallback in engine/similarity.py.
+#
+# Install the packages below to enable the higher-quality
+# sentence-transformers embedding backend (recommended for production
+# accuracy) and the local backend server.
+
+sentence-transformers>=2.2.0
+numpy>=1.24.0
+flask>=3.0.0
+flask-cors>=4.0.0
+
+# Optional: real dependency parsing for engine/relation.py (recommended —
+# correctly handles passive voice, e.g. "Bob is managed by Alice").
+# Falls back automatically to the dependency-free heuristic if not
+# installed, so this is safe to skip entirely.
+spacy>=3.7.0
+# After pip install, download the small English model once:
+#   python -m spacy download en_core_web_sm
+
+# Optional: math-equation comparison (engine/equation.py) -- lets the
+# engine catch two LLMs giving different final numeric answers to the
+# same problem, independent of the text-similarity/structure signals.
+# Falls back to skipping equation checks entirely if not installed.
+sympy>=1.12

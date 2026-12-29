@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>CONSENSUS</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <div class="mark">◈ CONSENSUS</div>
+      <div class="tagline">multi-signal response consistency engine — not a truth detector</div>
+    </header>
+
+    <nav class="topnav">
+      <button class="nav-btn is-active" data-view="check">🧪 Consensus Check</button>
+      <button class="nav-btn" data-view="fail">⚡ See It Fail</button>
+    </nav>
+
+    <!-- ============== VIEW: CONSENSUS CHECK ============== -->
+    <div id="view-check" class="app-view is-active">
+
+      <section class="panel explainer-panel">
+        <div class="panel-head">
+          <span class="eyebrow">00 · WHY THIS EXISTS</span>
+        </div>
+        <div class="trace-wrap">
+          <svg class="trace-line-svg" viewBox="0 0 100 10" preserveAspectRatio="none"><path d="M 12 5 L 88 5" /></svg>
+          <div class="explain-flow">
+            <div class="explain-step">
+              <div class="explain-marker"></div>
+              <span class="explain-label">3 AI models answer</span>
+              <span class="explain-sub">"Alice manages Bob" / "Bob manages Alice" / "Alice supervises Bob"</span>
+            </div>
+            <div class="explain-step">
+              <div class="explain-marker"></div>
+              <span class="explain-label">Similarity score says</span>
+              <span class="explain-sub">~95% match on all three — looks like agreement</span>
+            </div>
+            <div class="explain-step explain-danger">
+              <div class="explain-marker"></div>
+              <span class="explain-label">But 2 of them are opposite facts</span>
+              <span class="explain-sub">Similarity can't see who manages whom</span>
+            </div>
+            <div class="explain-step explain-good">
+              <div class="explain-marker"></div>
+              <span class="explain-label">CONSENSUS catches it</span>
+              <span class="explain-sub">5 independent signals, not one score</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel flashcard-panel">
+        <div class="panel-head">
+          <span class="eyebrow">FIVE SIGNALS · TAP TO FLIP</span>
+        </div>
+        <div class="flashcard-grid" id="flashcards">
+          <div class="flashcard" data-flip>
+            <div class="fc-inner">
+              <div class="fc-face fc-front"><span class="fc-icon">🔀</span><span class="fc-name">Structure</span></div>
+              <div class="fc-face fc-back"><p>Checks WHO did WHAT to WHOM. "Alice manages Bob" ≠ "Bob manages Alice" — same words, reversed meaning.</p></div>
+            </div>
+          </div>
+          <div class="flashcard" data-flip>
+            <div class="fc-inner">
+              <div class="fc-face fc-front"><span class="fc-icon">🚫</span><span class="fc-name">Negation</span></div>
+              <div class="fc-face fc-back"><p>Catches "not", "never", "no longer" mismatches one answer states, the other denies.</p></div>
+            </div>
+          </div>
+          <div class="flashcard" data-flip>
+            <div class="fc-inner">
+              <div class="fc-face fc-front"><span class="fc-icon">🔢</span><span class="fc-name">Numeric</span></div>
+              <div class="fc-face fc-back"><p>Same number ≠ same fact. "Founded in 2005" vs "employs 2005 workers" — coincidence, not agreement.</p></div>
+            </div>
+          </div>
+          <div class="flashcard" data-flip>
+            <div class="fc-inner">
+              <div class="fc-face fc-front"><span class="fc-icon">🎯</span><span class="fc-name">Scope</span></div>
+              <div class="fc-face fc-back"><p>"Always safe" vs "safe, except at high altitude" — an absolute claim against a stated exception.</p></div>
+            </div>
+          </div>
+          <div class="flashcard" data-flip>
+            <div class="fc-inner">
+              <div class="fc-face fc-front"><span class="fc-icon">↔️</span><span class="fc-name">Antonym</span></div>
+              <div class="fc-face fc-back"><p>Catches opposite meaning with no negation word — "safe" vs "poses risks".</p></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <main class="grid">
+        <!-- PAGE 1: INPUT -->
+        <section class="panel input-panel" id="page-input">
+          <div class="panel-head">
+            <span class="eyebrow">01 · INPUTS</span>
+            <button id="upload-screenshots" class="ghost-btn">📷 Upload screenshots</button>
+            <button id="add-response" class="ghost-btn">+ add response</button>
+          </div>
+          <input type="file" id="screenshot-file-input" accept="image/*" multiple style="display:none" />
+          <p id="ocr-status" class="ocr-status is-hidden"></p>
+          <div id="responses"></div>
+          <button id="run" class="run-btn">Run consensus check</button>
+          <p id="error" class="error-msg"></p>
+          <p class="disclaimer">Note: CONSENSUS can make mistakes, so verify the answer once.</p>
+        </section>
+
+        <!-- PAGE 2: OUTPUT (shown after Run) -->
+        <section class="panel readout-panel is-hidden" id="page-output">
+          <div class="panel-head">
+            <button id="back-to-input" class="ghost-btn">← New check</button>
+            <span class="eyebrow">02 · READOUT</span>
+            <button id="download-pdf" class="ghost-btn">⭳ Download PDF</button>
+            <span class="scroll-hint is-hidden" id="scroll-hint">↓ scroll for the full breakdown</span>
+          </div>
+          <div id="summary" class="summary-row">
+            <div class="stat" data-key="agreements"><span class="stat-n">–</span><span class="stat-l">agree</span></div>
+            <div class="stat" data-key="contradictions"><span class="stat-n">–</span><span class="stat-l">contradict</span></div>
+            <div class="stat" data-key="related"><span class="stat-n">–</span><span class="stat-l">related</span></div>
+            <div class="stat" data-key="different"><span class="stat-n">–</span><span class="stat-l">different</span></div>
+            <div class="stat confidence" data-key="confidence"><span class="stat-n">–</span><span class="stat-l">confidence</span></div>
+          </div>
+          <div id="summary-bars" class="summary-bars is-hidden"></div>
+
+          <div id="matrix" class="matrix"></div>
+          <p id="consensus-pattern" class="pattern-msg is-hidden"></p>
+          <p id="reliability" class="reliability-msg is-hidden"></p>
+          <p id="length-notice" class="length-notice is-hidden"></p>
+
+          <div id="pairwise-scroll" class="pairwise-scroll">
+            <div id="pairwise" class="pairwise-list"></div>
+          </div>
+          <p class="disclaimer">Note: CONSENSUS can make mistakes, so verify the answer once.</p>
+        </section>
+      </main>
+    </div>
+
+    <!-- ============== VIEW: SEE IT FAIL (DASHBOARD) ============== -->
+    <div id="view-fail" class="app-view">
+
+      <section class="panel benchmark-panel">
+        <div class="dial-wrap">
+          <svg class="dial-svg" viewBox="0 0 170 170" id="main-dial"></svg>
+          <div class="dial-center">
+            <span class="dial-number" id="main-dial-number">0</span>
+            <span class="dial-unit">% accuracy</span>
+          </div>
+        </div>
+        <div class="benchmark-copy">
+          <h3 class="benchmark-headline">91.18% on our own adversarial benchmark</h3>
+          <p class="benchmark-note">40+ hand-built cases designed specifically to trick similarity-only checkers — reversed relations, negation, numeric coincidence, antonyms, quantifier scope. Not a claim of universal accuracy — see <code>tests/adversarial_benchmark_v2.py</code> to run it yourself.</p>
+          <span class="benchmark-stamp">✓ verified · reproducible</span>
+        </div>
+      </section>
+
+      <section class="panel demo-panel">
+        <div class="panel-head">
+          <span class="eyebrow">SEE IT FAIL · LIVE DEMO</span>
+        </div>
+
+        <!-- STEP 1: pick a case -->
+        <div id="demo-step-pick">
+          <p class="demo-intro">Pick a real example below. First we'll show you what a plain similarity-only checker sees. Then watch CONSENSUS catch what it misses — live, using the real engine, not a script.</p>
+          <div class="demo-card-grid" id="demo-card-grid"></div>
+        </div>
+
+        <!-- STEP 2: dedicated reveal page for the selected case -->
+        <div id="demo-step-reveal" class="is-hidden">
+          <button id="demo-back-to-pick" class="ghost-btn">← Pick another example</button>
+          <div id="demo-active-texts" class="demo-texts"></div>
+          <button id="demo-run" class="run-btn">Reveal the trick</button>
+          <div id="demo-result" class="demo-result is-hidden"></div>
+        </div>
+      </section>
+
+      <section class="panel real-cases-panel">
+        <div class="panel-head">
+          <span class="eyebrow">THIS ISN'T HYPOTHETICAL · REAL CASES</span>
+        </div>
+        <p class="demo-intro">Hallucinations aren't a lab problem — they've already cost real money and real judgments. A checker that can't tell agreement from coincidence would have caught none of these.</p>
+        <div class="case-grid">
+          <div class="case-card">
+            <span class="case-tag case-tag-legal">LEGAL</span>
+            <h4>A lawyer's brief, six fake court cases</h4>
+            <p>In <em>Mata v. Avianca</em> (2023), attorneys filed a federal court brief citing several precedents that turned out to be entirely invented by ChatGPT — complete with fake quotes and docket numbers. The presiding judge sanctioned the lawyers.</p>
+          </div>
+          <div class="case-card">
+            <span class="case-tag case-tag-finance">FINANCE</span>
+            <h4>One wrong sentence, $100B gone</h4>
+            <p>In 2023, Google's Bard made a false claim about the James Webb Space Telescope in a promotional demo. The error was spotted within hours — and wiped roughly $100 billion off Alphabet's market value in a single trading session.</p>
+          </div>
+          <div class="case-card">
+            <span class="case-tag case-tag-finance">CONSUMER</span>
+            <h4>A chatbot invented a refund policy</h4>
+            <p>Air Canada's support chatbot told a customer he could apply for a bereavement discount after booking. No such policy existed. A Canadian tribunal ruled the airline liable anyway — you own what your AI tells your customers.</p>
+          </div>
+          <div class="case-card">
+            <span class="case-tag case-tag-health">HEALTH</span>
+            <h4>A transcription tool that added words</h4>
+            <p>Researchers found OpenAI's Whisper inserting fabricated sentences — including invented medication names — into medical transcripts that were never actually spoken, across thousands of real clinical recordings.</p>
+          </div>
+        </div>
+
+        <div class="scratch-panel">
+          <canvas id="scratch-canvas" class="scratch-canvas"></canvas>
+          <div class="scratch-reveal-text">
+            When the decision is which medication to take or where your savings go, "sounds right" isn't good enough — a hallucinated answer here doesn't just look bad, it costs money or health. <span class="scratch-hint">(scratch to reveal)</span>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+  </div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jspdf@4.2.1/dist/jspdf.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@7.0.0/dist/tesseract.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
