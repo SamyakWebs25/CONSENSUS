@@ -31,3 +31,16 @@ Samyak Nitin Gugale
 - X: https://x.com/GugaleSamyak777
 
 MIT License.
+
+
+## Benchmarks / Results
+
+- Adversarial benchmark: 88.24% (34 cases)
+- Stress benchmark: 94.76% (191 cases)
+- SNLI: 38.0% / 40.6%
+- False-AGREE rate: 8.4% / 5.4%
+- Unit tests: 47 unit tests passed
+
+## Preprint
+
+Independent research preprint (not peer-reviewed): CONSENSUS: An Offline Checker for When AI Answers Disagree With Each Other, Zenodo. DOI: https://doi.org/10.5281/zenodo.25800676
